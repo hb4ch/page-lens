@@ -1,0 +1,16 @@
+diagnostics/
+dist/
+node_modules/
+.DS_Store
+*.log
+
+# Generated native-host launcher contains machine-specific absolute paths.
+native-host/pi-bridge-launcher.sh
+
+# Local installer verification artifacts.
+tests/native-runtime/
+tests/native-install-output/
+
+# Machine-specific Chrome CDP troubleshooting helpers.
+scripts/chrome-native-smoke.js
+scripts/load-test-extension.js

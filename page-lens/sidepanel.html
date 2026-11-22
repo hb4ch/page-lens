@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页览</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="panel-body">
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark">页</span><span class="brand-copy"><span>页览</span><small>PAGE LENS</small></span></div>
+    <div class="header-actions">
+      <button id="new-chat" class="icon-button" title="新对话" aria-label="新对话">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="open-settings" class="icon-button" title="设置" aria-label="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.37a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.63 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63h.01A1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.63a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9v.01A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="context-card" aria-label="网页上下文">
+    <div class="context-topline">
+      <span id="page-favicon" class="page-favicon">↗</span>
+      <span id="page-title" class="page-title">正在读取当前页…</span>
+    </div>
+    <select id="context-scope" aria-label="上下文范围">
+      <option value="page">当前页正文</option>
+      <option value="selection">选中文字</option>
+      <option value="none">不使用网页内容</option>
+    </select>
+  </section>
+
+  <nav class="mode-switch" aria-label="工作模式">
+    <button class="mode-button active" data-mode="chat" aria-pressed="true">对话</button>
+    <button class="mode-button" data-mode="enhance" aria-pressed="false">网页增强</button>
+  </nav>
+
+  <div id="enhance-toolbar" class="enhance-toolbar hidden">
+    <span id="modification-status">修改会实时显示在网页上</span>
+    <div>
+      <button id="undo-change" class="text-button" disabled>撤销</button>
+      <button id="restore-page" class="text-button" disabled>复原</button>
+    </div>
+  </div>
+
+  <main id="conversation" class="conversation" aria-live="polite">
+    <section id="empty-state" class="empty-state">
+      <div class="empty-symbol">✦</div>
+      <h1 id="empty-title">读懂这一页</h1>
+      <p id="empty-description">总结要点，或带着问题继续聊下去。</p>
+      <div id="quick-actions" class="quick-actions">
+        <button data-action="summary"><span>≡</span><div><strong>总结本页</strong><small>提炼核心观点与要点</small></div></button>
+        <button data-action="discussion"><span>◎</span><div><strong>开始讨论</strong><small>从不同角度理解内容</small></div></button>
+      </div>
+      <div id="enhance-examples" class="example-prompts hidden">
+        <button data-prompt="把正文翻译成中文，保留英文专业术语。">翻译正文</button>
+        <button data-prompt="给文章的关键章节补充帮助理解的配图，并注明来源。">补充配图</button>
+        <button data-prompt="标出文章的核心论点，并为复杂段落添加简短注释。">重点与注释</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="error-banner" class="error-banner hidden" role="alert">
+    <span id="error-text"></span>
+    <button id="dismiss-error" aria-label="关闭错误">×</button>
+  </div>
+
+  <footer class="composer-area">
+    <div id="model-label" class="model-label">模型未配置</div>
+    <div class="composer">
+      <textarea id="prompt-input" rows="1" maxlength="12000" placeholder="输入问题或继续讨论…"></textarea>
+      <button id="send-button" class="send-button" title="发送" aria-label="发送">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Z"/></svg>
+      </button>
+      <button id="stop-button" class="send-button stop-button hidden" title="停止" aria-label="停止">■</button>
+    </div>
+    <div class="composer-hint">Enter 发送 · Shift + Enter 换行</div>
+  </footer>
+
+  <script src="lib/prompts.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
