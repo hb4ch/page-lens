@@ -1,8 +1,8 @@
 # 页览 · Page Lens
 
-一个简洁、深色科技风的 Chrome 网页智能助手。通过 Chrome 侧边栏总结、问答和讨论当前网页，也可以让本机 Pi Agent 将翻译、配图、注释和排版修改直接实时作用于网页 DOM。
+页览是一款 Chrome 网页阅读助手。你可以在侧边栏总结当前网页、提问和讨论，也可以直接在原页面翻译正文、添加配图和注释，或调整排版。
 
-![页览侧边栏](docs/sidepanel.png)
+<img src="docs/sidepanel.png" alt="页览侧边栏，显示当前网页、总结与讨论入口和消息输入框" width="370">
 
 ## 功能
 
@@ -47,7 +47,7 @@
 - 显式配置 Node.js 和 Pi 的 `PATH`，避免 Chrome 图形界面环境出现 `env: node: No such file or directory`。
 - 仅允许当前扩展 ID 连接桥接器。
 
-完全退出并重新打开 Chrome，在 **页览设置 → Pi 模型** 中点击 **刷新**，选择模型并保存。API Key 继续留在 Pi 原配置中，不会复制到扩展。
+完全退出并重新打开 Chrome，点击侧边栏右上角的设置图标或输入框下方的模型名称，在 **Pi 模型** 中点击 **刷新**，选择模型并保存。API Key 继续留在 Pi 原配置中，不会复制到扩展。
 
 卸载桥接器：
 
@@ -57,7 +57,7 @@
 
 ## 自定义 Endpoint
 
-在设置页选择 **自定义 Endpoint**，填写：
+在设置页选择 **自定义接口**，填写：
 
 - 完整的 Chat Completions URL，例如 `https://api.openai.com/v1/chat/completions`
 - 模型名称

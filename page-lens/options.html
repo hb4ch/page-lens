@@ -9,40 +9,36 @@
 <body class="options-body">
   <main class="options-shell">
     <header class="options-header">
-      <div class="brand"><span class="brand-mark">页</span><span class="brand-copy"><span>页览设置</span><small>PAGE LENS / CONFIG</small></span></div>
-      <span id="save-status" class="save-status"></span>
+      <div class="brand"><img src="icons/mark.svg" alt="">页览<small>Page Lens</small></div>
     </header>
 
     <section class="settings-section">
-      <div class="section-heading">
-        <h1>模型来源</h1>
-        <p>复用 Pi 的配置和凭证，或连接 OpenAI 兼容接口。</p>
-      </div>
+      <h1>设置</h1>
+      <h2>模型来源</h2>
       <div class="provider-tabs" role="radiogroup" aria-label="模型来源">
         <label class="provider-card selected">
           <input type="radio" name="provider" value="pi" checked>
           <span class="radio-dot"></span>
-          <span><strong>Pi Agent</strong><small>推荐 · 密钥留在本机 Pi 配置中</small></span>
-          <span id="pi-status-dot" class="status-dot"></span>
+          <span><strong>Pi Agent</strong><small>使用本机 Pi 的模型与凭证</small></span>
         </label>
         <label class="provider-card">
           <input type="radio" name="provider" value="custom">
           <span class="radio-dot"></span>
-          <span><strong>自定义 Endpoint</strong><small>OpenAI Chat Completions 兼容接口</small></span>
+          <span><strong>自定义接口</strong><small>兼容 OpenAI Chat Completions</small></span>
         </label>
       </div>
     </section>
 
     <section id="pi-settings" class="settings-section settings-card">
       <div class="setting-row setting-row-heading">
-        <div><h2>Pi 模型</h2><p id="pi-connection-label">正在连接本机桥接服务…</p></div>
+        <div><h2>Pi 模型</h2><p role="status"><span id="pi-status-dot" class="status-dot"></span><span id="pi-connection-label">正在连接本机桥接服务…</span></p></div>
         <button id="refresh-pi" class="secondary-button">刷新</button>
       </div>
       <label class="field-label" for="pi-model">可用模型</label>
       <select id="pi-model"><option value="">正在读取…</option></select>
       <div class="inline-actions">
         <button id="test-pi" class="secondary-button">检查模型凭证</button>
-        <span id="pi-test-result" class="field-hint"></span>
+        <span id="pi-test-result" class="field-hint" role="status"></span>
       </div>
       <details class="setup-details">
         <summary>本机桥接安装说明</summary>
@@ -64,17 +60,18 @@
       <input id="custom-key" type="password" placeholder="sk-…（本机存储，不同步）" autocomplete="off">
       <div class="inline-actions">
         <button id="test-custom" class="secondary-button">测试调用</button>
-        <span id="custom-test-result" class="field-hint"></span>
+        <span id="custom-test-result" class="field-hint" role="status"></span>
       </div>
     </section>
 
     <section class="settings-section settings-card privacy-card">
       <h2>隐私与网页增强</h2>
-      <p>只有点击总结或发送消息时，当前页正文才会发送给所选模型。网页增强仅允许结构化 DOM 操作，不执行模型返回的 JavaScript。</p>
-      <p>Pi 模型调用经本机桥接进程完成；自定义 Endpoint 的密钥仅存储在 <code>chrome.storage.local</code>。</p>
+      <p>发起对话时，页览按所选范围发送网页内容。网页增强会将正文节点大纲发送给模型，只执行允许的页面操作。</p>
+      <p>Pi 凭证保留在本机 Pi 配置中。自定义接口的密钥仅保存在 <code>chrome.storage.local</code>。</p>
     </section>
 
     <div class="settings-footer">
+      <span id="save-status" class="save-status" role="status"></span>
       <button id="save-settings" class="primary-button">保存设置</button>
     </div>
   </main>

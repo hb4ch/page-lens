@@ -54,9 +54,9 @@ function updateTabHeader(tab) {
     const image = new Image();
     image.src = tab.favIconUrl;
     image.alt = "";
-    image.onerror = () => { holder.textContent = "↗"; };
+    image.onerror = () => image.remove();
     holder.append(image);
-  } else holder.textContent = "↗";
+  }
 }
 
 async function refreshPage() {
@@ -195,12 +195,13 @@ function setMode(mode) {
     button.setAttribute("aria-pressed", String(active));
   });
   const enhance = mode === "enhance";
-  $("enhance-toolbar").classList.toggle("hidden", !enhance);
+  document.body.classList.toggle("enhancing", enhance);
+  updateModificationToolbar();
   $("quick-actions").classList.toggle("hidden", enhance);
   $("enhance-examples").classList.toggle("hidden", !enhance);
-  $("empty-title").textContent = enhance ? "直接改造这一页" : "读懂这一页";
-  $("empty-description").textContent = enhance ? "描述修改，Pi Agent 会实时作用于当前网页。" : "总结要点，或带着问题继续聊下去。";
-  $("prompt-input").placeholder = enhance ? "例如：把正文翻译成中文…" : "输入问题或继续讨论…";
+  $("empty-title").textContent = enhance ? "优化这一页" : "读懂这一页";
+  $("empty-description").textContent = enhance ? "直接修改网页内容，随时可以撤销。" : "快速抓住要点，或从一个问题开始。";
+  $("prompt-input").placeholder = enhance ? "描述你想做的修改…" : "关于这一页，问点什么…";
   if (enhance) refreshModifications();
 }
 
@@ -338,7 +339,8 @@ async function refreshModifications() {
 
 function updateModificationToolbar() {
   const count = state.modificationCount;
-  $("modification-status").textContent = count ? `已修改 ${count} 处 · 实时预览中` : "修改会实时显示在网页上";
+  $("enhance-toolbar").classList.toggle("hidden", state.mode !== "enhance" || !count);
+  $("modification-status").textContent = count ? `已修改 ${count} 处` : "";
   $("undo-change").disabled = !count;
   $("restore-page").disabled = !count;
 }
@@ -391,6 +393,7 @@ document.querySelectorAll(".mode-button").forEach((button) => button.addEventLis
 document.querySelectorAll("[data-action]").forEach((button) => button.addEventListener("click", () => sendChat(button.dataset.action)));
 document.querySelectorAll("[data-prompt]").forEach((button) => button.addEventListener("click", () => {
   $("prompt-input").value = button.dataset.prompt;
+  autoResize();
   updateSendState();
   $("prompt-input").focus();
 }));
@@ -410,6 +413,7 @@ $("prompt-input").addEventListener("keydown", (event) => {
 $("context-scope").addEventListener("change", () => refreshPage());
 $("new-chat").addEventListener("click", resetConversation);
 $("open-settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
+$("model-settings").addEventListener("click", () => chrome.runtime.openOptionsPage());
 $("dismiss-error").addEventListener("click", clearError);
 $("undo-change").addEventListener("click", () => undoChange(false));
 $("restore-page").addEventListener("click", () => undoChange(true));

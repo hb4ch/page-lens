@@ -8,74 +8,100 @@
 </head>
 <body class="panel-body">
   <header class="app-header">
-    <div class="brand"><span class="brand-mark">页</span><span class="brand-copy"><span>页览</span><small>PAGE LENS</small></span></div>
+    <div class="brand"><img src="icons/mark.svg" alt="">页览<small>Page Lens</small></div>
     <div class="header-actions">
       <button id="new-chat" class="icon-button" title="新对话" aria-label="新对话">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
       </button>
       <button id="open-settings" class="icon-button" title="设置" aria-label="设置">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 9 19.37a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.63 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63h.01A1.7 1.7 0 0 0 10 3.08V3h4v.08A1.7 1.7 0 0 0 15 4.63a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9v.01A1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M9.4 4 10 1.8h4L14.6 4l2.6 1.5 2.3-.4 2 3.5-1.6 1.8v3.2l1.6 1.8-2 3.5-2.3-.4-2.6 1.5-.6 2.2h-4L9.4 20l-2.6-1.5-2.3.4-2-3.5 1.6-1.8v-3.2L2.5 8.6l2-3.5 2.3.4Z"/></svg>
       </button>
     </div>
   </header>
 
-  <section class="context-card" aria-label="网页上下文">
-    <div class="context-topline">
-      <span id="page-favicon" class="page-favicon">↗</span>
-      <span id="page-title" class="page-title">正在读取当前页…</span>
-    </div>
-    <select id="context-scope" aria-label="上下文范围">
-      <option value="page">当前页正文</option>
-      <option value="selection">选中文字</option>
-      <option value="none">不使用网页内容</option>
-    </select>
-  </section>
-
   <nav class="mode-switch" aria-label="工作模式">
-    <button class="mode-button active" data-mode="chat" aria-pressed="true">对话</button>
-    <button class="mode-button" data-mode="enhance" aria-pressed="false">网页增强</button>
+    <button class="mode-button active" data-mode="chat" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.4-4.8A8 8 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/></svg>
+      对话
+    </button>
+    <button class="mode-button" data-mode="enhance" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 10-10 2.5 2.5-10 10zM7 3v6M4 6h6m8-5v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg>
+      网页增强
+    </button>
   </nav>
 
+  <section class="context-card" aria-label="网页上下文">
+    <span id="page-favicon" class="page-favicon"></span>
+    <span id="page-title" class="page-title">正在读取当前页…</span>
+    <label class="context-picker">
+      <select id="context-scope" aria-label="上下文范围">
+        <option value="page">当前页正文</option>
+        <option value="selection">选中文字</option>
+        <option value="none">不使用网页内容</option>
+      </select>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </label>
+    <span class="enhance-scope">当前页正文</span>
+  </section>
+
   <div id="enhance-toolbar" class="enhance-toolbar hidden">
-    <span id="modification-status">修改会实时显示在网页上</span>
-    <div>
-      <button id="undo-change" class="text-button" disabled>撤销</button>
-      <button id="restore-page" class="text-button" disabled>复原</button>
-    </div>
+    <span id="modification-status" role="status"></span>
+    <button id="undo-change" class="text-button" disabled>撤销</button>
+    <button id="restore-page" class="text-button" disabled>复原</button>
   </div>
 
   <main id="conversation" class="conversation" aria-live="polite">
     <section id="empty-state" class="empty-state">
-      <div class="empty-symbol">✦</div>
+      <img class="orbit" src="icons/orbit.svg" alt="">
       <h1 id="empty-title">读懂这一页</h1>
-      <p id="empty-description">总结要点，或带着问题继续聊下去。</p>
-      <div id="quick-actions" class="quick-actions">
-        <button data-action="summary"><span>≡</span><div><strong>总结本页</strong><small>提炼核心观点与要点</small></div></button>
-        <button data-action="discussion"><span>◎</span><div><strong>开始讨论</strong><small>从不同角度理解内容</small></div></button>
+      <p id="empty-description">快速抓住要点，或从一个问题开始。</p>
+      <div id="quick-actions" class="actions">
+        <button data-action="summary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h8M3 5h.3M3 12h.3M3 19h.3"/></svg>
+          总结本页
+        </button>
+        <button data-action="discussion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14H9l-5 3V14a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2ZM21.5 9v9H20v3l-5-3h-4"/></svg>
+          开始讨论
+        </button>
       </div>
-      <div id="enhance-examples" class="example-prompts hidden">
-        <button data-prompt="把正文翻译成中文，保留英文专业术语。">翻译正文</button>
-        <button data-prompt="给文章的关键章节补充帮助理解的配图，并注明来源。">补充配图</button>
-        <button data-prompt="标出文章的核心论点，并为复杂段落添加简短注释。">重点与注释</button>
+      <div id="enhance-examples" class="actions hidden">
+        <button data-prompt="把正文翻译成中文，保留英文专业术语。">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3m4 0Q10 14 3 17M5 9q2 4 6 6m0 6 5-13 5 13m-8-5h6"/></svg>
+          翻译正文
+        </button>
+        <button data-prompt="给文章的关键章节补充帮助理解的配图，并注明来源。">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM4 18l5-5 3 3 4-5 5 6M10 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"/></svg>
+          补充配图
+        </button>
+        <button data-prompt="标出文章的核心论点，并为复杂段落添加简短注释。">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 16 5l4 4L8 21H4zM14 7l4 4M13 21h8"/></svg>
+          重点与注释
+        </button>
       </div>
     </section>
   </main>
 
   <div id="error-banner" class="error-banner hidden" role="alert">
     <span id="error-text"></span>
-    <button id="dismiss-error" aria-label="关闭错误">×</button>
+    <button id="dismiss-error" class="icon-button" aria-label="关闭错误">×</button>
   </div>
 
-  <footer class="composer-area">
-    <div id="model-label" class="model-label">模型未配置</div>
-    <div class="composer">
-      <textarea id="prompt-input" rows="1" maxlength="12000" placeholder="输入问题或继续讨论…"></textarea>
-      <button id="send-button" class="send-button" title="发送" aria-label="发送">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Z"/></svg>
+  <footer class="composer">
+    <textarea id="prompt-input" aria-label="输入消息" rows="1" maxlength="12000" placeholder="关于这一页，问点什么…" title="Enter 发送 · Shift + Enter 换行"></textarea>
+    <div class="composer-tools">
+      <button id="model-settings" title="模型设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
+        <span id="model-label">模型未配置</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <button id="stop-button" class="send-button stop-button hidden" title="停止" aria-label="停止">■</button>
+      <button id="send-button" class="send-button" title="发送" aria-label="发送" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+      </button>
+      <button id="stop-button" class="send-button hidden" title="停止" aria-label="停止">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+      </button>
     </div>
-    <div class="composer-hint">Enter 发送 · Shift + Enter 换行</div>
   </footer>
 
   <script src="lib/prompts.js"></script>

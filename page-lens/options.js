@@ -121,7 +121,6 @@ async function init() {
   }
   updateProviderCards();
   await loadPiModels(true);
-  if (settings.piModel) $("pi-model").value = settings.piModel;
 }
 
 document.querySelectorAll('input[name="provider"]').forEach((input) => input.addEventListener("change", updateProviderCards));
